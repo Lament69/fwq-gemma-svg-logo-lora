@@ -1,0 +1,64 @@
+# Final reproducible LoRA configuration for the submitted PEFT adapter.
+# The first long-SVG experiment learned SVG openings but often failed to close
+# XML.  The submitted run trains on reward-aligned short SVG targets generated
+# by build_simple_svg_data.py from the same train prompts.
+
+model: ./gemma3-270m
+model_type: gemma3_text
+dataset:
+  - ./data/simple_train.jsonl
+val_dataset:
+  - ./data/simple_valid.jsonl
+
+train_type: lora
+tuner_backend: peft
+output_dir: ./adapter
+run_dir: ./runs/peft-simple-lora
+
+num_train_epochs: 6
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+gradient_accumulation_steps: 4
+learning_rate: 0.0003
+lr_scheduler_type: cosine
+warmup_ratio: 0.05
+weight_decay: 0.01
+max_length: 768
+truncation_strategy: right
+gradient_checkpointing: true
+
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+
+eval_steps: 10
+early_stopping_patience: 3
+save_steps: 10
+save_total_limit: 2
+logging_steps: 10
+load_best_model_at_end: true
+metric_for_best_model: eval_loss
+greater_is_better: false
+
+generation_config:
+  max_new_tokens: 500
+  do_sample: false
+  temperature: 0.0
+
+notes:
+  reward_proxy: "Validity, safe SVG tags, bounded coordinates, logo-like structure, color discipline, non-degeneracy, and prompt lexical/color alignment."
+  final_run:
+    command: ".venv\\Scripts\\python.exe train_peft.py --config train_config.yaml"
+    best_eval_loss: 0.03531715273857117
+    mask_prompt: true
+  experiments:
+    - "Long Sonnet SVG targets, rank 16, lr 2e-4, 3 epochs: eval loss improved to 0.752 but generated SVG often repeated and failed XML closure; reward delta 0.0."
+    - "Reward-aligned short SVG targets, rank 16, lr 3e-4, 6 epochs: generated valid compact SVG; reward delta +0.8534."

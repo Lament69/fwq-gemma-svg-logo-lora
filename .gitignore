@@ -1,0 +1,13 @@
+.venv/
+.modelscope-cache/
+gemma3-270m/
+logo-detailed-prompt/
+tmp/
+runs/
+__pycache__/
+*.pyc
+
+# Keep only the submitted adapter in version control.
+adapter_simple/
+adapter_long_svg_backup/
+results_simple.json

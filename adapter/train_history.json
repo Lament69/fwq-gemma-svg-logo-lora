@@ -1,0 +1,64 @@
+{
+  "model": "./gemma3-270m",
+  "train_file": "data\\simple_train.jsonl",
+  "valid_file": "data\\simple_valid.jsonl",
+  "train_rows": 219,
+  "valid_rows": 17,
+  "rank": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "learning_rate": 0.0003,
+  "epochs": 6,
+  "max_length": 768,
+  "batch_size": 4,
+  "gradient_accumulation_steps": 4,
+  "best_eval_loss": 0.03531715273857117,
+  "history": [
+    {
+      "step": 10,
+      "epoch": 1,
+      "eval_loss": 0.5244928359985351
+    },
+    {
+      "step": 20,
+      "epoch": 2,
+      "eval_loss": 0.23363380134105682
+    },
+    {
+      "step": 30,
+      "epoch": 3,
+      "eval_loss": 0.08122413530945778
+    },
+    {
+      "step": 40,
+      "epoch": 3,
+      "eval_loss": 0.05329122915863991
+    },
+    {
+      "step": 50,
+      "epoch": 4,
+      "eval_loss": 0.04297994263470173
+    },
+    {
+      "step": 60,
+      "epoch": 5,
+      "eval_loss": 0.03725803345441818
+    },
+    {
+      "step": 70,
+      "epoch": 5,
+      "eval_loss": 0.0360220804810524
+    },
+    {
+      "step": 80,
+      "epoch": 6,
+      "eval_loss": 0.035529480502009395
+    },
+    {
+      "step": 83,
+      "epoch": 6,
+      "eval_loss": 0.03531715273857117
+    }
+  ],
+  "mask_prompt": true
+}
